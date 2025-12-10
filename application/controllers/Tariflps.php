@@ -17,11 +17,11 @@ class Tariflps extends CI_Controller
 
   public function index()
   {
-    $data['title'] = "Tarif LPS";
-    $data['title1'] = "Tarif LPS";
-    $data['dashboard'] = "Tarif LPS";
+    $data['title'] = "Master Tarif LPS";
+    $data['title1'] = "Master Tarif LPS";
+    $data['dashboard'] = "Master Tarif LPS";
     $data['headtable'] = "Data Tarif LPS";
-    $data['jenis_zona'] = $this->JenisZona->get();
+    $data['tarif_lps'] = $this->mtariflps->get();
     $data['golongan'] = $this->Golongan->get();
     $this->load->view('master/v_tariflps', $data);
   }

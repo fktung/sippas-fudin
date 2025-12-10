@@ -47,6 +47,43 @@ class Wajibretribusi extends CI_Controller
 		}
 	}
 
+	public function gettampilwr()
+	{
+		$search = $_POST['search']['value'];
+		$limit 	= $_POST['length'];
+		$start 	= $_POST['start'];
+
+		$sql_total	= $this->wr->count_all();
+		$sql_data	= $this->wr->filter($search, $limit, $start);
+		$sql_filter = $this->wr->count_filter($search);
+
+
+		if ($sql_data->num_rows() > 0) {
+			foreach ($sql_data->result() as $d) {
+
+				$data[] = array(
+					'id'		=>	$d->id,
+					'virtual'	=>	$d->idva,
+					'nama'		=>	$d->namapemilik,
+					'alamat'	=>	$d->alamat,
+					'email'		=>	$d->email,
+					'telpon'	=>	$d->telp,
+					'cp'		=>	$d->contactperson,
+					'jenis'		=>	$d->jenispemilik
+				);
+			}
+		} else {
+			$data = array();
+		}
+
+		$result = array(
+			'recordsTotal' => $sql_total,
+			'recordsFiltered' => $sql_filter,
+			'data' => $data
+		);
+		echo json_encode($result);
+	}
+
 	public function tampilwr()
 	{
 		$draw 	= $_POST['draw'];
@@ -74,6 +111,7 @@ class Wajibretribusi extends CI_Controller
 
 				$data[] = array(
 					'no'		=>	$no++,
+					'id'		=>	$d->id,
 					'virtual'	=>	$d->idva,
 					'nama'		=>	$d->namapemilik,
 					'alamat'	=>	$d->alamat,

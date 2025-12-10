@@ -40,7 +40,7 @@ class Truck extends CI_Controller
 			foreach ($result as $row)
 				$arr_result[] = array(
 					'kode'  => $row->idtruck,
-					'label' => $row->sopir . ' ('. $row->nopol .' - '. $row->typekendaraan .')',
+					'label' => $row->sopir . ' (' . $row->nopol . ' - ' . $row->typekendaraan . ')',
 					'tpst'  => $row->namapemilik,
 					'alamat'  => $row->alamat,
 				);
@@ -69,7 +69,7 @@ class Truck extends CI_Controller
 			}
 		}
 	}
-	
+
 	function getsopir()
 	{
 		if (isset($_GET['term'])) {

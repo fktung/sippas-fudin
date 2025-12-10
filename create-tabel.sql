@@ -38,6 +38,30 @@ INSERT INTO golongan (kode, nama) VALUES
     ('I-1', 'Industri Kecil / Rumah Tangga');
 
 INSERT INTO `menu_sub` 
-	(`sub_id`, `menu_header_id`, `title`, `url`, `icon`, `is_active`) 
+	(`menu_header_id`, `title`, `url`, `icon`, `is_active`) 
 	VALUES 
-	(NULL, '3', 'Tarif LPS', 'tariflps', 'fas fa-fw fa-money-bill', '1');
+	('3', 'Tarif LPS', 'tariflps', 'fas fa-fw fa-money-bill', '1');
+
+CREATE TABLE `penerima_jasa_lps` (
+    `id` INT NOT NULL AUTO_INCREMENT,
+    `id_wajibretribusi` INT NOT NULL,
+    `nama` VARCHAR(255) NOT NULL,
+    `nik` VARCHAR(255) NOT NULL,
+    `email` VARCHAR(255) NOT NULL,
+    `telp` VARCHAR(255) NOT NULL,
+    `golongan` INT NOT NULL,
+    `daya_listrik` VARCHAR(255) NOT NULL,
+    `id_tarif_lps` INT NOT NULL,
+    `status` VARCHAR(255) NOT NULL,
+    `jenis_harga` VARCHAR(255) NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `id_wajibretribusi` (`id_wajibretribusi`),
+    KEY `id_tarif_lps` (`id_tarif_lps`),
+    CONSTRAINT `penerima_jasa_lps_idfk_1` FOREIGN KEY (`id_wajibretribusi`) REFERENCES `wajibretribusi` (`id`),
+    CONSTRAINT `penerima_jasa_lps_idfk_2` FOREIGN KEY (`id_tarif_lps`) REFERENCES `tarif_lps` (`id`)
+) ENGINE = InnoDB;
+
+INSERT INTO `menu_sub` 
+	(`menu_header_id`, `title`, `url`, `icon`, `is_active`) 
+	VALUES 
+	('3', 'Penerima Jasa LPS', 'penerimajasalps', 'fas fa-fw fa-id-card-alt', '1');
